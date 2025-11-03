@@ -1,0 +1,34 @@
+(() => {
+
+    type Avengers = {
+        nick: string;
+        ironman: string;
+        vision: string;
+        activo: boolean;
+        poder: number;
+    }
+
+    const avengers: Avengers = {
+        nick: 'Samuel L, Jackson',
+        ironman: 'Robert Downey Jr.',
+        vision: 'Paul Bettany',
+        activo: true,
+        poder: 1500.123123
+    }
+
+        //? Desestructuración>
+        const printAvenger = ( { ironman, ...resto }: Avengers) => {
+        console.log( ironman, resto.activo );
+    }
+
+    //printAvenger( avengers );
+
+    //const avengersArr = ['Cap. América', 'Ironman', 'Hulk'];
+    const avengersArr: [string, boolean, boolean] = ['Cap. América', true, false];
+
+    //const ironman = avengersArr[1];
+    const [ capi, ironman, seriaUnNumero ] = avengersArr;
+    console.log({ ironman, capi });
+
+
+})()
